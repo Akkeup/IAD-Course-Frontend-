@@ -84,10 +84,10 @@ h1, h2, p { color: inherit; }
 
 /* ЛР7: адаптивность без изменения композиции ленты из предыдущих работ. */
 :root {
-  --catalog-max-width: 1040px;
-  --catalog-columns: 4;
-  --catalog-card-min-height: 220px;
-  --catalog-gap: 18px;
+  --catalog-max-width: 430px;
+  --catalog-columns: 2;
+  --catalog-card-min-height: 184px;
+  --catalog-gap: 14px;
 }
 
 .grid-page { width: min(100%, var(--catalog-max-width)); }
@@ -108,11 +108,11 @@ h1, h2, p { color: inherit; }
 }
 
 @media (min-width: 768px) and (max-width: 1099px) {
-  :root { --catalog-columns: 3; --catalog-card-min-height: 210px; --catalog-gap: 16px; }
+  :root { --catalog-columns: 2; --catalog-card-min-height: 184px; --catalog-gap: 14px; }
 }
 
 @media (min-width: 480px) and (max-width: 767px) {
-  :root { --catalog-columns: 2; --catalog-card-min-height: 196px; --catalog-gap: 14px; }
+  :root { --catalog-columns: 2; --catalog-card-min-height: 184px; --catalog-gap: 14px; }
   .app-shell { width: 100%; }
 }
 

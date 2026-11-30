@@ -37,7 +37,7 @@ function AppContent() {
   }, [dispatch, route]);
 
   useEffect(() => {
-    const title = route === '/catalog' ? 'Звёзды M31' : route === '/feed' ? 'Лента' : /^\/stars\/\d+$/.test(route) ? 'Карточка звезды' : 'Страница не найдена';
+    const title = route === '/catalog' ? 'Звёзды M31' : route === '/feed' ? 'Лента' : route === '/login' ? 'Вход' : route === '/add' ? 'Добавление звезды' : route === '/logout' ? 'Выход' : /^\/stars\/\d+$/.test(route) ? 'Карточка звезды' : 'Страница не найдена';
     document.title = `${title} — M31 Galaxy Andromeda`;
   }, [route]);
 

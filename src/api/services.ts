@@ -37,13 +37,15 @@ export async function listStars(filters: Filters): Promise<StarsResponse> {
   }
 }
 
-export async function getFeed(id?: number, next = false): Promise<Star> {
+export async function getFeed(id?: number, next = false, authenticated = false): Promise<Star> {
   try {
     if (!shouldTryBackend) throw new Error('test mock mode');
     return normalizeStar(await DefaultService.getFeed(id, next));
   } catch (error) {
+    if (authenticated) throw error;
     if (id === undefined) return stars[0];
     const index = stars.findIndex((star) => star.id === id);
+    if (index < 0) throw new Error('Звезда не найдена');
     return stars[(index + (next ? 1 : 0) + stars.length) % stars.length];
   }
 }

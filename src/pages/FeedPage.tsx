@@ -11,8 +11,11 @@ export function FeedPage() {
   const current = useAppSelector((state) => state.services.current);
   const requestStatus = useAppSelector((state) => state.services.status);
   const authenticated = useAppSelector((state) => state.auth.isAuthenticated);
-  const star = requestStatus === 'succeeded' && current ? current : stars[index];
+  const error = useAppSelector((state) => state.services.error);
+  const star = current || (!authenticated ? stars[index] : null);
   useEffect(() => { void dispatch(fetchFeed({})); }, [dispatch]);
+
+  if (!star) return <section className="page-content"><h1>Лента звёзд</h1><p role="alert">{error || 'Загрузка звезды…'}</p></section>;
 
   return <>
     <StarImage key={star.id} src={star.image_url} name={star.name} className="feed-media" />
@@ -29,9 +32,10 @@ export function FeedPage() {
         <div className="metric"><span>R =</span><strong>{Number(star.distance_kpc).toFixed(1)} кпк</strong></div>
         <div className="metric"><span>v ≈</span><strong>{star.velocity_kms} км/с</strong></div>
       </div>
-      <Button className="next-button" variant="light" aria-label="Открыть следующую звезду" onClick={() => { setIndex((index + 1) % stars.length); void dispatch(fetchFeed({ id: star.id, next: true })); }}>Дальше <span aria-hidden="true">→</span></Button>
+      <Button className="next-button" variant="light" aria-label="Открыть следующую звезду" title="Дальше" onClick={() => { setIndex((index + 1) % stars.length); void dispatch(fetchFeed({ id: star.id, next: true })); }}><span aria-hidden="true">→</span></Button>
     </aside>
     <section className="feed-content" aria-labelledby="star-title" aria-live="polite">
+      {requestStatus === 'failed' && error && <p className="form-error" role="alert">{error}</p>}
       <h2 id="star-title"><a href={`#/stars/${star.id}`}>{star.name}</a></h2>
       <p className="catalog-id">{star.catalog_id}</p>
       <div className="description" key={star.id}>

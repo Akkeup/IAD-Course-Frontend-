@@ -25,10 +25,12 @@ export function AddPage() {
     setDescription(draft.description);
   }, [draft]);
 
-  function chooseImage(file: File | undefined) {
-    setImage(file);
-    if (file) setImagePreview(URL.createObjectURL(file));
-  }
+  useEffect(() => {
+    if (!image) { setImagePreview(DEFAULT_IMAGE); return; }
+    const url = URL.createObjectURL(image);
+    setImagePreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [image]);
 
   async function createDraft(event: React.FormEvent) {
     event.preventDefault();
@@ -63,7 +65,7 @@ export function AddPage() {
           <span className="media-field__shade" aria-hidden="true" />
           <span className="media-field__icon" aria-hidden="true">▣</span>
           <span>{image?.name || 'изображение'}</span>
-          <input type="file" accept="image/*" required onChange={(event) => chooseImage(event.currentTarget.files?.[0])} />
+          <input type="file" accept="image/*" required onChange={(event) => setImage(event.currentTarget.files?.[0])} />
         </label>
         <label className="media-field">
           <img src={imagePreview} alt="" aria-hidden="true" />
@@ -79,9 +81,9 @@ export function AddPage() {
       <label className="field field--wide"><span>Название звезды</span><input type="text" value={name} onChange={(event) => setName(event.target.value)} required /></label>
       <div className="field-row">
         <label className="field"><span>Каталожный ID</span><input type="text" value={catalogId} onChange={(event) => setCatalogId(event.target.value)} required /></label>
-        <label className="field"><span>R от центра, кпк</span><input type="number" min="0" step="0.1" value={distance} onChange={(event) => setDistance(event.target.value)} required /></label>
+        <label className="field"><span>Дистанция от центра, кпк</span><input type="number" min="0" step="0.1" value={distance} onChange={(event) => setDistance(event.target.value)} required /></label>
       </div>
-      <label className="field field--wide"><span>Скорость, км/с</span><input type="number" min="0" step="1" value={velocity} onChange={(event) => setVelocity(event.target.value)} required /></label>
+      <label className="field field--wide"><span>Скорость на орбите, км/с</span><input type="number" min="0" step="1" value={velocity} onChange={(event) => setVelocity(event.target.value)} required /></label>
       <label className="field field--wide"><span>Краткая информация</span><textarea rows={5} value={description} onChange={(event) => setDescription(event.target.value)} required /></label>
       <button className="action-button action-button--wide" type="submit">Опубликовать</button>
     </form>}

@@ -8,7 +8,10 @@ export const http = axios.create({
 
 export function errorMessage(error: unknown): string {
   if (axios.isAxiosError(error)) {
-    return error.response?.data?.message || error.response?.data || error.message;
+    const data: unknown = error.response?.data;
+    if (typeof data === 'string' && data) return data;
+    if (data && typeof data === 'object' && 'message' in data && typeof data.message === 'string') return data.message;
+    return error.message;
   }
   return error instanceof Error ? error.message : 'Неизвестная ошибка запроса';
 }

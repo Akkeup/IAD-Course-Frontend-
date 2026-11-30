@@ -92,16 +92,17 @@ h1, h2, p { color: inherit; }
 
 .grid-page { width: min(100%, var(--catalog-max-width)); }
 .grid-page > .bottom-nav.navbar { width: min(100%, var(--catalog-max-width)); }
-.form-page, .detail-shell { width: min(100%, 760px); }
-.form-page > .bottom-nav.navbar, .detail-shell > .bottom-nav.navbar { width: min(100%, 760px); }
+.form-page, .detail-shell { width: min(100%, 430px); }
+.form-page > .bottom-nav.navbar, .detail-shell > .bottom-nav.navbar { width: min(100%, 430px); }
 .star-grid {
   grid-template-columns: repeat(var(--catalog-columns), minmax(0, 1fr));
   gap: var(--catalog-gap);
 }
 .star-card { min-height: var(--catalog-card-min-height); contain-intrinsic-size: var(--catalog-card-min-height); }
 .grid-page .page-content, .form-page .page-content, .detail-shell .page-content { margin-inline: auto; }
-.form-page .page-content { width: min(100%, 760px); }
-.media-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.form-page .page-content { width: 100%; }
+.media-fields { grid-template-columns: 1fr; }
+.media-field--video { background: rgba(29, 29, 31, .92); }
 
 @media (min-width: 768px) {
   .detail-image { height: 420px; }

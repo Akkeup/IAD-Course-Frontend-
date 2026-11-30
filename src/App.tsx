@@ -7,7 +7,6 @@ import { CatalogPage } from './pages/CatalogPage';
 import { FeedPage } from './pages/FeedPage';
 import { StarPage } from './pages/StarPage';
 import { useHashRoute } from './hooks/useHashRoute';
-import { DEFAULT_IMAGE } from './components/StarMedia';
 import { store } from './store';
 import { useAppDispatch, useAppSelector } from './store/hooks';
 import { clearForGuest, fetchStars, setFilters } from './store/servicesSlice';
@@ -44,7 +43,7 @@ function AppContent() {
 
   const isForm = route === '/add' || route === '/login';
   return <main id="main" className={`app-shell ${isFeed ? 'feed-page' : isForm ? 'form-page page-with-image' : isDetail ? 'detail-shell page-with-image' : 'grid-page page-with-image'}`}
-    style={{ '--page-image': `url('${DEFAULT_IMAGE}')` } as CSSProperties}>
+    style={{ '--page-image': `url('${import.meta.env.BASE_URL}media/andromeda-vertical.jpg')` } as CSSProperties}>
     {!isFeed && <div className="page-shade" aria-hidden="true" />}
     {isFeed ? <FeedPage /> : <section className="page-content">
       {route === '/catalog' ? <CatalogPage filters={filters} onChange={(value) => dispatch(setFilters(value))} />

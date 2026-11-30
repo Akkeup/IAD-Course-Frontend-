@@ -38,6 +38,6 @@ export const stars: Star[] = [
     id: 6, name: 'M31-504', catalog_id: 'J004447.08+412801.7', distance_kpc: '25.00', velocity_kms: 220,
     status: 'published', likes_count: 0, is_owner: 0, is_liked: 0,
     description: 'Красный сверхгигант у внешней границы диска M31.',
-    image_url: '/media/andromeda-vertical.jpg', video_url: '/media/default-star.mp4',
+    image_url: '/media/andromeda-core.jpg', video_url: '/media/default-star.mp4',
   },
 ];

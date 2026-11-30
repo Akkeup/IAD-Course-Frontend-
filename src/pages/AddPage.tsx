@@ -67,8 +67,7 @@ export function AddPage() {
           <span>{image?.name || 'изображение'}</span>
           <input type="file" accept="image/*" required onChange={(event) => setImage(event.currentTarget.files?.[0])} />
         </label>
-        <label className="media-field">
-          <img src={imagePreview} alt="" aria-hidden="true" />
+        <label className="media-field media-field--video">
           <span className="media-field__shade" aria-hidden="true" />
           <span className="media-field__icon media-field__icon--play" aria-hidden="true">▷</span>
           <span>{video?.name || 'видео'}</span>

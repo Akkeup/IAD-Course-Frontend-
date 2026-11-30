@@ -4,9 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 127.0.0.1",
+    "build:pages": "tsc -b && VITE_MOCK_ONLY=true vite build --base=/IAD-Course-Frontend-/",
+    "preview": "vite preview --host 0.0.0.0",
+    "serve:https": "node server/https-proxy.mjs",
     "test": "vitest run",
     "api:generate": "openapi --input openapi.yaml --output src/api/generated --client axios"
   },

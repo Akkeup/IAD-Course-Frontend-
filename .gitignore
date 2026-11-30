@@ -3,6 +3,9 @@ dist/
 *.tsbuildinfo
 .DS_Store
 *.local
+certs/
+*.pem
+*.key
 docs/
 output/
 report_evidence/

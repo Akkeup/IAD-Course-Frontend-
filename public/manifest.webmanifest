@@ -1,0 +1,17 @@
+{
+  "name": "Andromeda Stars",
+  "short_name": "M31 Stars",
+  "description": "Каталог звёзд галактики Андромеды",
+  "lang": "ru",
+  "id": "./#/catalog",
+  "start_url": "./#/catalog",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1d1d1f",
+  "theme_color": "#1d1d1f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

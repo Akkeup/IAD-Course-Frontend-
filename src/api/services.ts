@@ -3,18 +3,19 @@ import { OpenAPI } from './generated/core/OpenAPI';
 import { stars } from '../data/stars';
 import type { Filters, Star } from '../types';
 
-OpenAPI.BASE = '/api';
+OpenAPI.BASE = `${import.meta.env.BASE_URL}api`;
 OpenAPI.WITH_CREDENTIALS = true;
 OpenAPI.CREDENTIALS = 'include';
-const shouldTryBackend = import.meta.env.MODE !== 'test' || import.meta.env.VITE_FORCE_BACKEND === 'true';
+const mockOnly = import.meta.env.VITE_MOCK_ONLY === 'true';
+const shouldTryBackend = !mockOnly && (import.meta.env.MODE !== 'test' || import.meta.env.VITE_FORCE_BACKEND === 'true');
 
 export type StarsResponse = { items: Star[]; page: number; has_more: boolean };
 
 function normalizeStar(value: { id: number; name: string; catalog_id: string; distance_kpc: string; velocity_kms: number; status: string; description: string; image_url: string; video_url: string; likes_count: number; is_owner: number; is_liked: number }): Star {
   return {
     ...value,
-    image_url: value.image_url.replace(/^https?:\/\/[^/]+:9000/, '/s3'),
-    video_url: value.video_url.replace(/^https?:\/\/[^/]+:9000/, '/s3'),
+    image_url: value.image_url.replace(/^https?:\/\/[^/]+:9000/, `${import.meta.env.BASE_URL}s3`),
+    video_url: value.video_url.replace(/^https?:\/\/[^/]+:9000/, `${import.meta.env.BASE_URL}s3`),
     status: value.status as Star['status'],
     is_owner: value.is_owner ? 1 : 0,
     is_liked: value.is_liked ? 1 : 0,

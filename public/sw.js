@@ -1,7 +1,11 @@
-const VERSION = 'andromeda-stars-v1';
+const VERSION = 'andromeda-stars-v2';
 const scopeUrl = new URL(self.registration.scope);
 const asset = (path) => new URL(path, scopeUrl).toString();
-const APP_SHELL = [asset('./'), asset('manifest.webmanifest'), asset('favicon.svg'), asset('media/default-star.svg')];
+const APP_SHELL = [
+  asset('./'), asset('manifest.webmanifest'), asset('favicon.svg'), asset('media/default-star.svg'),
+  asset('media/andromeda-horizontal.jpg'), asset('media/andromeda-vertical.jpg'),
+  asset('media/andromeda-stars.png'), asset('media/alpheratz.jpg'),
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));

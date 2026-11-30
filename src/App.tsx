@@ -29,6 +29,7 @@ function AppContent() {
   const filters = useAppSelector((state) => state.services.filters);
   const starMatch = /^\/stars\/(\d+)$/.exec(route);
   const isFeed = route === '/feed';
+  const isDetail = Boolean(starMatch);
 
   useEffect(() => { if (route === '/catalog') void dispatch(fetchStars({ authenticated })); }, [dispatch, route, filters.maxDistance, authenticated]);
   useEffect(() => {
@@ -42,7 +43,7 @@ function AppContent() {
   }, [route]);
 
   const isForm = route === '/add' || route === '/login';
-  return <main id="main" className={`app-shell ${isFeed ? 'feed-page' : isForm ? 'form-page page-with-image' : 'grid-page page-with-image'}`}
+  return <main id="main" className={`app-shell ${isFeed ? 'feed-page' : isForm ? 'form-page page-with-image' : isDetail ? 'detail-shell page-with-image' : 'grid-page page-with-image'}`}
     style={{ '--page-image': `url('${DEFAULT_IMAGE}')` } as CSSProperties}>
     {!isFeed && <div className="page-shade" aria-hidden="true" />}
     {isFeed ? <FeedPage /> : <section className="page-content">
